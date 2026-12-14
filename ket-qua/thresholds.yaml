@@ -1,0 +1,14 @@
+# Day 27 · ngưỡng của nhóm (P1 chốt). Số liệu lấy từ ket-qua/track_health_01..04.csv (41 track)
+# và phân bố theo frame × camera của seq01–04 (local/phan_bo_nguong.py).
+calib_deg: 0.5          # tiêu chí lô, không đổi. lý do: 228/240 cặp frame×cam ≤ 0.38°; 12 cặp còn lại đều là seq01 cam03 frame 8–19 ở 1.03–1.16° (~19 px)
+calib_min_frames: 3     # lý do: không có cặp frame×cam sạch nào vượt 0.5° dù chỉ 1 frame; giữ 3 frame (0,3 s) để chống nhiễu đơn lẻ, cụm seq01 cam03 dài 12 frame nên vẫn bắt chắc
+moving_px: 6.0          # lý do: chênh xe chạy − xe đỗ ở các camera sạch cao nhất 4.5 px (seq02 cam03 f1); seq03 cam05 frame 0–9 là 6.3–13.8 px, 6.0 nằm giữa hai nhóm
+moving_speed_ms: 3.0    # lý do: 25 track đứng yên có tốc độ trung vị 0.00–0.75 m/s (rung nhãn), 16 track chạy 6.77–13.36 m/s; 3.0 ở giữa khoảng trống, rộng hơn mặc định 1.0 vốn chỉ cách track đỗ nhanh nhất 0.25 m/s
+size_cv: 0.05           # lý do: luật cờ khi kích thước lệch > 2·size_cv = 10% so với 3 frame đầu; 38/41 track lệch 0%, seq03 t4/t6 lệch 4.2–4.4% (hệ quả của nhảy ID, đã có implied_speed bắt), seq01 t3 lệch 25%
+yaw_jump_deg: 90        # lý do: 40/41 track có bước yaw lớn nhất 0°; ở 10 Hz xe thật không quay > ~10°/frame, còn yaw lật là 180° (seq03 t2); 90 nằm giữa, chặt hơn mặc định 120
+v_max_car_ms: 30        # lý do: bước nhảy tâm lớn nhất của track thường ≤ 14.1 m/s (seq01 t10); seq03 t4/t6 nhảy 84.4–84.5 m/s; 30 ≈ 2× xe nhanh nhất, vẫn xa cụm 84 m/s
+no_support_frames: 3    # lý do: 40/41 track có ≥ 336 điểm LiDAR trong box ở mọi frame; seq04 t90 có 0 điểm trong 8/8 frame (4–11); 3 frame liên tiếp đủ để loại che khuất ngắn
+min_points: 10          # giữ mặc định: khoảng trống 0 → 336 điểm rất rộng
+match_gate_px: 120      # giữ mặc định: độ lệch lớn nhất quan sát ~22 px, cổng 120 px không cắt mất cặp nào
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}   # giữ mặc định: l trung vị 4.21–4.90 m, riêng seq04 t5 l = 9.5 m
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
