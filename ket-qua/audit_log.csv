@@ -1,0 +1,5 @@
+seq,frame,track_id,cam,reviewer,reason,finding
+sequence_03,5,10,cam05,P3,kiem tra co moving_only cam05 f0-9,P3 quan sat cac box khop tren cam05
+sequence_03,6,2,cam01,P3,kiem tra co yaw_flip track 2 f6-9,cuboid track 2 bi lat 180 do tu frame 5 sang 6
+sequence_03,12,4,cam01,P3,kiem tra co implied_speed 84 m/s track 4 f11-12,track 4 nhay doi ID voi track 6 tu frame 11 sang 12
+sequence_03,12,6,cam01,P3,kiem tra co implied_speed 84 m/s track 6 f11-12,track 6 nhay doi ID voi track 4 tu frame 11 sang 12
