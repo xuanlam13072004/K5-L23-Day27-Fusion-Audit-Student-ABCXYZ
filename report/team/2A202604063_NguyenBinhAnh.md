@@ -19,7 +19,7 @@
 
 - Các dòng đã ghi / phụ trách trong `ket-qua/`:
   - `ket-qua/flags_01..04.csv`: chạy `python scripts/fusion_checks_l2.py` cho cả bốn sequence với `ket-qua/thresholds.yaml`, giữ đúng tên tệp. Kết quả lần lượt **2, 0, 4, 2 cờ** (tổng 8 cờ): `flags_01.csv` có `calib_step` và `size_drift`, `flags_02.csv` chỉ có header, `flags_03.csv` có `moving_only`, `yaw_flip` (nằm trong `size_drift`) và 2 cờ `implied_speed`, `flags_04.csv` có `size_plausible` và `no_support`.
-  - `ket-qua/audit_log.csv`: 6 dòng của P2 cho `sequence_02` (track 8 ×2, track 10 ×2, track 1, track 2), mỗi dòng đủ `track_id`, `reason`, `finding`. Cả nhóm đã dùng 10/30 lượt, `sequence_02` dùng 6.
+  - `ket-qua/audit_log.csv`: 6 dòng của P2 cho `sequence_02` (track 8 ×2, track 10 ×2, track 1, track 2), mỗi dòng đủ `track_id`, `reason`, `finding`. Cả nhóm đã dùng 14/30 lượt, `sequence_02` dùng 6.
   - `ket-qua/flags_holdout.csv`: chốt tag `lock-d27` tại commit `10e3a83` (không sửa `thresholds.yaml` sau đó), rồi chạy `fusion_checks_l2.py` trên `data/sequence_05` **đúng một lần** → 3 cờ.
   - `python -m labkit --checkpoint holdout`: đã qua mốc T4 sau khi chạy hold-out.
 
