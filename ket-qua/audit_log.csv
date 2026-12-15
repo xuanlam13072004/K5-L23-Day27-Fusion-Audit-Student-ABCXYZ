@@ -9,3 +9,7 @@ sequence_02,12,10,cam05,P2,8.7 px tren xe chay - tach calib hay dong bo,OK: cubo
 sequence_02,19,10,cam01,P2,8.1 px o cuoi track - kiem tich luy lech,OK: cuboid 3D khop LiDAR; chieu 2D cuoi chuoi van khop khit - khong tich luy lech
 sequence_02,7,1,cam05,P2,moc xe do cung camera voi track 10,OK: xe do (4.44x1.89x1.49) cuboid 3D va chieu 2D khop khit - moc xac nhan khong lech calib
 sequence_02,19,2,cam01,P2,moc xe do thu hai o cam01,OK: xe do (4.57x1.92x1.50) cuboid 3D va chieu 2D khop khit - moc xac nhan cam01 on dinh
+sequence_01,7,2,cam03,P1,doi chung truoc buoc calib_step cam03 f8-19,hop xe do t2 va xe chay t7 khop than xe
+sequence_01,10,2,cam03,P1,calib_step cam03 f8-19 script 17.7 px,hop xe do t2 va xe chay t7 cung lech trai (17.7 / 20.5 px) -> calib dung
+sequence_01,9,3,cam01,P1,frame truoc size_drift t3 f10-19,hop t3 khop than xe
+sequence_01,12,3,cam01,P1,size_drift t3 +25% chieu dai,hop t3 dai vuot than xe ca dau va duoi -> size_drift dung
