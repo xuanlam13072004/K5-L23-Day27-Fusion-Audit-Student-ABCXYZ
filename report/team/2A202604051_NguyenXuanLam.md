@@ -29,11 +29,9 @@
 
 ## 4. Exit ticket (3 câu)
 
-> Lam tự viết 3 câu trả lời dưới đây trước khi nộp (Exit ticket là phần cá nhân).
-
 1. **Xe đỗ khớp ảnh nhưng xe chạy lệch 10 px. Lỗi nhiều khả năng ở đâu, mã nguyên nhân gì?**
-   - Trả lời: [Lam điền]
+   - Trả lời: Lỗi nhiều khả năng là **lệch đồng bộ thời gian** giữa ảnh camera và nhãn/LiDAR. Xe đỗ không di chuyển nên dù ảnh chụp sớm hay muộn hơn nhãn thì hộp vẫn khớp; xe chạy đã đi thêm một đoạn trong khoảng trễ đó nên hộp tụt lại sau thân xe, xe càng nhanh càng lệch. Mã nguyên nhân gốc: **`SNS`**. Ví dụ trong bài: `sequence_03` `cam05` frame 0–9, xe đỗ chỉ lệch 1.5–3.5 px còn xe chạy lệch 8.8–15.5 px.
 2. **Vì sao phải khóa ngưỡng trước khi chạy sequence 05?**
-   - Trả lời: [Lam điền]
+   - Trả lời: Vì `sequence_05` là dữ liệu kiểm tra mà nhóm chưa từng thấy. Nếu xem kết quả seq05 rồi mới chỉnh ngưỡng, ngưỡng sẽ được "ép" cho khớp đúng với seq05, và kết quả trên seq05 không còn cho biết bộ ngưỡng có bắt được lỗi trên dữ liệu mới hay không. Khóa ngưỡng bằng tag `lock-d27` (commit `10e3a83`) trước khi chạy giúp coach kiểm được rằng ngưỡng đã chốt từ seq01–04 và seq05 chỉ chạy đúng một lần.
 3. **Cờ `implied_speed` báo 80 m/s ở một xe con. Hai nguyên nhân có thể, và một lượt mở ảnh để phân biệt.**
-   - Trả lời: [Lam điền]
+   - Trả lời: Hai nguyên nhân: **(1) nhảy ID** — ID của xe bị gán sang một xe khác ở xa giữa hai frame liên tiếp, nên tâm "nhảy" vài mét trong 0,1 s (`LBL`); **(2) đặt sai vị trí cuboid** ở một frame — hộp bị kéo lệch khỏi cụm điểm LiDAR của chính xe đó (`LBL`, hoặc `MDL` nếu do mô hình tiền gán nhãn). Để phân biệt, mở ảnh ở frame ngay sau bước nhảy và xem hộp mang ID đó nằm trên xe nào: nếu hộp nằm trên một xe khác và một track khác cũng nhảy cùng frame thì là nhảy ID; nếu hộp vẫn ở quanh xe cũ nhưng lệch khỏi thân xe / cụm điểm thì là đặt sai vị trí. Trong bài, `sequence_03` track 4 và track 6 cùng nhảy 84 m/s ở frame 11–12, mở frame 12 `cam01` thấy hai ID đổi chỗ cho nhau → nhảy ID.
