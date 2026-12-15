@@ -18,8 +18,8 @@
 
 - Các dòng đã ghi / phụ trách trong `ket-qua/` (`thresholds.yaml`, `audit_log.csv`, `flags_0N.csv`, `qc6.csv`, `decision.md`, `present.pdf`):
   - `TEAM.md`: hoàn thiện thông tin nhóm `ABCXYZ` (L2, nhánh A), bảng 4 thành viên (`P1`–`P4`) và ghi nhận T1 (frame 0 `sequence_01`).
-  - `ket-qua/audit_log.csv`: khởi tạo và trực tiếp ghi nhật ký các lượt mở ảnh CVAT của nhóm (giữ đúng hạn mức ≤ 30 lượt cả nhóm, ≤ 10 lượt/sequence, ≤ 3 lượt/track).
-  - `report/team/group_report.md` và `ket-qua/present.pdf`: tổng hợp báo cáo nhóm và 5 slide trình bày sau khi nhóm hoàn tất T3–T5.
+  - `ket-qua/audit_log.csv` & `ket-qua/flags_03.csv`: khởi tạo và ghi nhật ký các lượt mở ảnh CVAT của nhóm (hiện 14/30 lượt: `seq01` 4 lượt, `seq02` 6 lượt, `seq03` 4 lượt), giữ đúng hạn mức ≤ 30 lượt cả nhóm, ≤ 10 lượt/sequence, ≤ 3 lượt/track.
+  - `report/team/group_report.md` và `ket-qua/present.pdf`: phối hợp hoàn thiện báo cáo nhóm và xuất bộ 5 slide trình bày (`ket-qua/present.pdf`) đầy đủ số liệu từ T1–T5.
 
 ## 4. Exit ticket (3 câu)
 
