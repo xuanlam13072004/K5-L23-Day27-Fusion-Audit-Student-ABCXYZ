@@ -14,7 +14,7 @@
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
 |   1 | Nguyễn Xuân Lam | 2A202604051 | 26ai.lamnx@vinuni.edu.vn | P1      | Trưởng guideline (chốt ngưỡng `thresholds.yaml`, ghi lý do từ phân bố) |
-|   2 | Nguyễn Bình Anh | 2A202604063 | 26ai.anhnb@vinuni.edu.vn | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
+|   2 | Nguyễn Bình Anh | 2A202604063 | 26ai.anhnb2@vinuni.edu.vn | P2      | Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp) |
 |   3 | Lê Quang Vinh | 2A202604059 | 26ai.vinhlq@vinuni.edu.vn | P3      | Trưởng nhật ký (`audit_log.csv`, giữ quỹ 30 lượt; kiêm Điều phối) |
 |   4 | Nguyễn Tuấn Minh | 2A202603349 | 26ai.minhnt@vinuni.edu.vn | P4      | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
 
