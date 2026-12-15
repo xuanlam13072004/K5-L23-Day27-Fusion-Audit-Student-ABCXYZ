@@ -1,0 +1,16 @@
+seq,cam,calib_step_frame,sync_signature,flags_confirmed,flags_false,main_root_cause,verdict,condition
+sequence_01,cam01,,khong,1,0,LBL,Rework,"Sửa cuboid track 3 frame 10–19 về L≈4.35 m (đang 5.44 m, +25%); camera cam01 không lệch (trung vị ≤ 3.9 px) nên phần còn lại dùng được"
+sequence_01,cam03,8,khong,1,0,SNS,Rework,"Hiệu chỉnh lại ngoại tham số cam03 từ frame 8 (lệch 1.10°, xe đỗ 17.0–19.5 px, xe chạy 18.3–22.2 px); frame 0–7 dùng được; chạy lại calib_step phải < 0.5°"
+sequence_01,cam05,,khong,0,0,,Release,
+sequence_02,cam01,,khong,0,0,,Release,
+sequence_02,cam03,,khong,0,0,,Release,
+sequence_02,cam05,,khong,0,0,,Release,
+sequence_03,cam01,,khong,3,0,LBL,Rework,Lật lại yaw track 2 frame 6–9; đổi lại ID track 4 ↔ track 6 từ frame 12; chạy lại size_drift và implied_speed không còn cờ
+sequence_03,cam03,,khong,0,0,,Release,
+sequence_03,cam05,,co,0,0,SNS,Hold,"Script: frame 0–9 xe chạy lệch 8.8–15.5 px, xe đỗ 1.5–3.5 px; xem lại ảnh frame 5 cam05 với xe chạy t7 (10.6 px), t8 (21.5 px). Hộp tụt sau thân xe → Rework, bù lệch thời gian cam05 frame 0–9"
+sequence_04,cam01,,chua_kiem,0,0,,Hold,"Mở ảnh xác nhận 2 cờ: track 5 dài 9.5 m (size_plausible) và track 90 có 0 điểm LiDAR frame 4–11 (no_support, nghi box ma LBL/MDL)"
+sequence_04,cam03,,chua_kiem,0,0,,Hold,Như cam01: chờ xác nhận track 5 và track 90; số đo camera sạch (≤ 0.18°)
+sequence_04,cam05,,chua_kiem,0,0,,Hold,Như cam01: chờ xác nhận track 5 và track 90; số đo camera sạch (≤ 0.25°)
+sequence_05,cam01,12,chua_kiem,0,0,,Hold,calib_step 0.75° (~13 px) từ frame 12: mở ảnh frame 11 và 14 so xe đỗ / xe chạy; lệch như nhau → Rework SNS
+sequence_05,cam03,,chua_kiem,0,0,,Hold,"Chờ xác nhận implied_speed track 3 (95 m/s) và track 8 (91 m/s) frame 14–15, nghi đổi ID: mở ảnh frame 15"
+sequence_05,cam05,,chua_kiem,0,0,,Hold,Như cam03: chờ xác nhận track 3 và track 8 frame 14–15
