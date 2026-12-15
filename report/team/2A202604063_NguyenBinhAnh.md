@@ -4,7 +4,7 @@
 
 - Họ tên: Nguyễn Bình Anh
 - MSSV: 2A202604063
-- Email: 26ai.anhnb@vinuni.edu.vn
+- Email: 26ai.anhnb2@vinuni.edu.vn
 - Bí danh & vai trò trong nhóm: P2 — Người chạy lệnh (`labkit`, `fusion_checks_l2.py`, giữ tên tệp), phụ trách máy CVAT `sequence_02`.
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
